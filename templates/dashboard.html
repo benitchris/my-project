@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Emergency Network{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow-sm">
+            <div class="card-header">Total Logs</div>
+            <div class="card-body">
+                <h5 class="card-title display-4">{{ total_logs }}</h5>
+                <p class="card-text">Recorded events</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3 shadow-sm">
+            <div class="card-header">Warnings</div>
+            <div class="card-body">
+                <h5 class="card-title display-4 text-dark">{{ warning_count }}</h5>
+                <p class="card-text text-dark">Potential issues</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3 shadow-sm">
+            <div class="card-header">Critical Errors</div>
+            <div class="card-body">
+                <h5 class="card-title display-4">{{ error_count }}</h5>
+                <p class="card-text">Require immediate attention</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+        <h5 class="mb-0">Live Network Logs</h5>
+        <button class="btn btn-sm btn-outline-secondary" onclick="window.location.reload()">Refresh</button>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Timestamp</th>
+                        <th scope="col">Level</th>
+                        <th scope="col">Source</th>
+                        <th scope="col">Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>
+                            {% if log.level == 'INFO' %}
+                            <span class="badge bg-info text-dark">INFO</span>
+                            {% elif log.level == 'WARNING' %}
+                            <span class="badge bg-warning text-dark">WARNING</span>
+                            {% elif log.level == 'ERROR' %}
+                            <span class="badge bg-danger">ERROR</span>
+                            {% elif log.level == 'CRITICAL' %}
+                            <span class="badge bg-dark">CRITICAL</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ log.level }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ log.source }}</td>
+                        <td>{{ log.message }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No logs available. Network is quiet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

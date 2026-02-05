@@ -1,0 +1,19 @@
+/* Custom styles for the Emergency Network App */
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+.card {
+    border-radius: 10px;
+    border: none;
+}
+
+.table th {
+    font-weight: 500;
+}
+
+.badge {
+    font-size: 0.85em;
+    padding: 0.5em 0.7em;
+}
